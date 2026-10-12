@@ -760,6 +760,38 @@ Modules (each one bails out quietly if its markup is absent):
     };
 
     /* ======================================================================
+       10. Liquid
+       ====================================================================== */
+
+    var Liquid = {
+        init: function () {
+            if (reduceMotion || !document.body) return;
+
+            var svgNS = "http://www.w3.org/2000/svg";
+            var defs = document.createElementNS(svgNS, "svg");
+            defs.setAttribute("class", "liquid__defs");
+            defs.setAttribute("width", "0");
+            defs.setAttribute("height", "0");
+            defs.setAttribute("aria-hidden", "true");
+            defs.innerHTML =
+                '<filter id="liquid-goo">' +
+                '<feGaussianBlur in="SourceGraphic" stdDeviation="24"/>' +
+                '<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/>' +
+                "</filter>";
+
+            var field = document.createElement("div");
+            field.className = "liquid";
+            field.setAttribute("aria-hidden", "true");
+            for (var i = 0; i < 5; i++) {
+                field.appendChild(document.createElement("span"));
+            }
+
+            document.body.appendChild(defs);
+            document.body.appendChild(field);
+        }
+    };
+
+    /* ======================================================================
        Boot
        ====================================================================== */
 
@@ -774,6 +806,7 @@ Modules (each one bails out quietly if its markup is absent):
         ContactForm.init();
         Misc.init();
         Parallax.init();
+        Liquid.init();
     }
 
     if (document.readyState === "loading") {
