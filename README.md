@@ -43,9 +43,9 @@ npm run check
 
 ```
 .
-├── index.html            # Beranda: hero, what I do, tech stack, featured project, philosophy
+├── index.html            # Beranda: hero, what I do, tech stack, proyek unggulan, philosophy
 ├── about.html            # Tentang: bio, skill bars, pengalaman, pendidikan, strengths, fokus
-├── portofolio.html       # MafynGate sebagai project unggulan + filter kategori project lain
+├── portofolio.html       # MafynGate sebagai proyek unggulan + filter kategori proyek lain
 ├── contact.html          # Kontak: form tervalidasi, kanal komunikasi, FAQ
 │
 ├── assets/
@@ -100,13 +100,19 @@ Tautan aktif ditandai otomatis dari nama file halaman.
 Elemen beranotasi `.reveal` muncul perlahan saat masuk viewport.
 Jika `prefers-reduced-motion: aktif`, semua animasi dinonaktifkan.
 
-**Filter project**
-Menyaring project tanpa reload. Jumlah project per kategori dihitung otomatis dari
+**Latar ambient**
+Di belakang konten ada bidang titik 3D berbentuk heliks ganda yang berputar
+perlahan, lapisan hujan kode biner (0/1), garis pindai, dan efek sonar saat
+diklik. Warnanya mengikuti tema (amber di gelap, rust di terang) dan seluruhnya
+nonaktif saat `prefers-reduced-motion: aktif`.
+
+**Filter proyek**
+Menyaring proyek tanpa reload. Jumlah proyek per kategori dihitung otomatis dari
 isi halaman, jadi tidak bisa meleset. Mendukung query string, misal
 `portofolio.html?filter=laravel`.
 
 **Form kontak tanpa backend**
-Divalidasi di browser, lalu pesannya disusun rapi dan/langsung dibuka di WhatsApp.
+Divalidasi di browser, lalu pesannya disusun rapi dan dibuka di WhatsApp.
 Ganti `data-channel="whatsapp"` menjadi `data-channel="mailto"` untuk memakai
 aplikasi email. Tidak ada data yang dikirim ke server mana pun.
 
@@ -120,7 +126,7 @@ JSON-LD (`Person` dan `BreadcrumbList`), sitemap, dan robots.
 
 ---
 
-## Menambah Project Baru
+## Menambah Proyek Baru
 
 1. Salin satu blok `<article class="card card--hover project">` di `portofolio.html`.
 2. Isi `data-category` dengan kategori yang dipisah spasi, contoh:
@@ -148,14 +154,16 @@ merek dan blok `[data-theme="light"]` untuk tema terang:
 
 ```css
 :root { --accent: #f5f5f5; }                 /* aksen dark mode — putih */
-[data-theme="light"] { --accent: #1d1d1d; }  /* aksen light mode — hitam */
+[data-theme="light"] { --accent: #2a251d; }  /* aksen light mode — tinta hangat */
 ```
 
-Palet mengikuti bahasa desain Apple dan sepenuhnya monokrom: kanvas hitam pekat
-dengan panel `#1d1d1d` dan teks `#f5f5f5` di tema gelap, serta latar `#f5f5f5`
-dan teks `#1d1d1d` di tema terang. Tidak ada hue warna sama sekali — penekanan
-hanya lewat kontras putih/hitam. Tipografi memakai font sistem (`-apple-system`,
-SF Pro di perangkat Apple, Segoe UI di Windows), tanpa webfont eksternal.
+Palet mengikuti bahasa desain Apple. Tema gelap: kanvas hitam pekat, panel
+`#1d1d1d`, teks `#f5f5f5`, dan aksen putih. Tema terang: krem hangat (bukan putih
+dingin) dengan lapisan tonal cream → sand → warm-white serta bayangan
+kecokelatan, aksen tinta gelap `#2a251d`. Satu-satunya hue adalah bidang titik
+latar yang hangat (amber) sebagai penanda kedalaman; tidak ada biru, ungu, atau
+cyan. Tipografi memakai font sistem (`-apple-system`, SF Pro di perangkat Apple,
+Segoe UI di Windows), tanpa webfont eksternal.
 
 ### Logo
 
@@ -184,7 +192,7 @@ jika ada yang tidak cocok.
 - `<title>` dan deskripsi unik antar halaman serta panjangnya wajar
 - tag HTML seimbang (tidak ada tag yang lupa ditutup)
 - form kontak punya `data-phone`, `data-channel`, dan keempat field
-- setiap filter portofolio cocok dengan minimal satu project
+- setiap filter portofolio cocok dengan minimal satu proyek
 - tidak ada karakter asing yang menyelinap ke dalam teks
 - setiap punya tombol ID/EN, `data-en-title`, `data-en-desc`, dan tidak ada
   terjemahan `data-en` yang kosong

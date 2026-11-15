@@ -3,15 +3,24 @@
    Plain ES2018+, no dependencies, no build step.
 
 Modules (each one bails out quietly if its markup is absent):
-      1. i18n         Indonesian/English switch, persisted
-      2. theme        light/dark switch, persisted, respects OS preference
-      3. nav          sticky header state + mobile drawer
-      4. reveal       fade-in on scroll via IntersectionObserver
-      5. typewriter   cycling job titles in the hero
-      6. skills       animate proficiency bars when scrolled into view
-      7. filters      client-side project filtering
-      8. contactForm  validation + hand-off to WhatsApp / email
-      9. misc         footer year, back-to-top button
+      1. theme        light/dark switch, persisted, respects OS preference
+      2. nav          sticky header state + mobile drawer
+      3. reveal       fade-in on scroll via IntersectionObserver
+      4. typewriter   cycling job titles in the hero
+      5. skills       animate proficiency bars when scrolled into view
+      6. filters      client-side project filtering
+      7. contactForm  validation + hand-off to WhatsApp / email
+      8. i18n         Indonesian/English switch, persisted
+      9. misc         footer year, back-to-top button + progress ring
+      10. parallax     background grid drift
+      11. particle     dot helix, binary rain, scan line, click sonar
+      12. accents      one warm hue per primary language
+      13. navIndicator single underline that slides between nav items
+      14. spotlight    warm highlight that follows the pointer on cards
+      15. countUp      hero statistics count up when scrolled into view
+      16. progress     hairline scroll-progress bar along the top
+      17. magnetic     buttons lean towards the cursor
+      18. langPill     pill that slides between the language options
     ====================================================================== */
 
     (function () {
@@ -383,11 +392,11 @@ Modules (each one bails out quietly if its markup is absent):
                     counter.textContent =
                         shown === projects.length
                             ? tr({
-                                  id: "Menampilkan seluruh " + projects.length + " project",
+                                  id: "Menampilkan seluruh " + projects.length + " proyek",
                                   en: "Showing all " + projects.length + " projects"
                               })
                             : tr({
-                                  id: "Menampilkan " + shown + " dari " + projects.length + " project",
+                                  id: "Menampilkan " + shown + " dari " + projects.length + " proyek",
                                   en: "Showing " + shown + " of " + projects.length + " projects"
                               });
                 }
@@ -721,8 +730,29 @@ Modules (each one bails out quietly if its markup is absent):
 
             var toTop = $(".back-to-top");
             if (toTop) {
+                // A thin ring around the button that doubles as a scroll gauge.
+                var svgNS = "http://www.w3.org/2000/svg";
+                var ring = document.createElementNS(svgNS, "svg");
+                ring.setAttribute("class", "back-to-top__ring");
+                ring.setAttribute("viewBox", "0 0 42 42");
+                ring.setAttribute("aria-hidden", "true");
+                var circle = document.createElementNS(svgNS, "circle");
+                circle.setAttribute("cx", "21");
+                circle.setAttribute("cy", "21");
+                circle.setAttribute("r", "19");
+                ring.appendChild(circle);
+                toTop.appendChild(ring);
+
+                var circumference = 2 * Math.PI * 19;
+                circle.style.strokeDasharray = circumference + " " + circumference;
+
                 var onScroll = function () {
                     toTop.classList.toggle("is-visible", window.scrollY > 520);
+                    var max = document.documentElement.scrollHeight - window.innerHeight;
+                    var progress = max > 0 ? window.scrollY / max : 0;
+                    if (progress < 0) progress = 0;
+                    else if (progress > 1) progress = 1;
+                    circle.style.strokeDashoffset = (circumference * (1 - progress)).toFixed(2);
                 };
                 onScroll();
                 window.addEventListener("scroll", onScroll, { passive: true });
@@ -737,7 +767,7 @@ Modules (each one bails out quietly if its markup is absent):
     };
 
     /* ======================================================================
-       9. Parallax
+       10. Parallax
        ====================================================================== */
 
     var Parallax = {
@@ -760,34 +790,601 @@ Modules (each one bails out quietly if its markup is absent):
     };
 
     /* ======================================================================
-       10. Liquid
+       11. Particle field
+       A double helix of dots turning in the dark, with binary rain (0/1
+       glyphs), a slow scan line, and click sonar pings behind it.
+       Warm-only, depth-driven, and very subtle for a cyber-tech feel.
        ====================================================================== */
 
-    var Liquid = {
+    /* "#rrggbb" or "#rgb" (as read from the theme tokens) to [r, g, b]. */
+    function cssRGB(value) {
+        value = (value || "").trim();
+        if (value.charAt(0) === "#") {
+            if (value.length === 4) {
+                value = "#" + value[1] + value[1] + value[2] + value[2] + value[3] + value[3];
+            }
+            return [
+                parseInt(value.slice(1, 3), 16),
+                parseInt(value.slice(3, 5), 16),
+                parseInt(value.slice(5, 7), 16)
+            ];
+        }
+        return [255, 255, 255];
+    }
+
+    var Field = {
+        canvas: null,
+        ctx: null,
+        streamsCanvas: null,
+        streams: null,
+        binCols: [],
+        binFont: 14,
+        last: 0,
+        ripples: [],
+        points: [],
+        proj: [],
+        colors: [],
+        composite: "lighter",
+        w: 0,
+        h: 0,
+        dpr: 1,
+        mx: 0,
+        my: 0,
+        cx: 0,
+        cy: 0,
+        raf: 0,
+
         init: function () {
-            if (reduceMotion || !document.body) return;
+            if (!document.body) return;
 
-            var svgNS = "http://www.w3.org/2000/svg";
-            var defs = document.createElementNS(svgNS, "svg");
-            defs.setAttribute("class", "liquid__defs");
-            defs.setAttribute("width", "0");
-            defs.setAttribute("height", "0");
-            defs.setAttribute("aria-hidden", "true");
-            defs.innerHTML =
-                '<filter id="liquid-goo">' +
-                '<feGaussianBlur in="SourceGraphic" stdDeviation="24"/>' +
-                '<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/>' +
-                "</filter>";
+            var canvas = document.createElement("canvas");
+            canvas.className = "particles";
+            canvas.setAttribute("aria-hidden", "true");
+            document.body.appendChild(canvas);
 
-            var field = document.createElement("div");
-            field.className = "liquid";
-            field.setAttribute("aria-hidden", "true");
-            for (var i = 0; i < 5; i++) {
-                field.appendChild(document.createElement("span"));
+            Field.canvas = canvas;
+            Field.ctx = canvas.getContext("2d");
+            if (!Field.ctx) {
+                canvas.parentNode.removeChild(canvas);
+                return;
             }
 
-            document.body.appendChild(defs);
-            document.body.appendChild(field);
+            // A second, dimmer canvas behind the helix: binary rain (0/1 glyphs).
+            var streams = document.createElement("canvas");
+            streams.className = "particles streams";
+            streams.setAttribute("aria-hidden", "true");
+            document.body.appendChild(streams);
+            Field.streamsCanvas = streams;
+            Field.streams = streams.getContext("2d");
+
+            Field.readColors();
+            Field.resize();
+
+            window.addEventListener("resize", Field.resize);
+            window.addEventListener("pointermove", Field.onPointer, { passive: true });
+            window.addEventListener("pointerdown", Field.onPing, { passive: true });
+            document.addEventListener("visibilitychange", Field.onVisibility);
+
+            // Swapping the theme swaps the dot colours too.
+            if (window.MutationObserver) {
+                new MutationObserver(Field.readColors).observe(document.documentElement, {
+                    attributes: true,
+                    attributeFilter: ["data-theme"]
+                });
+            }
+
+            if (reduceMotion) {
+                Field.draw(1200); // one still frame, no loop
+                return;
+            }
+            Field.raf = window.requestAnimationFrame(Field.loop);
+        },
+
+        readColors: function () {
+            var styles = window.getComputedStyle(document.documentElement);
+            Field.colors = [cssRGB(styles.getPropertyValue("--dot")), cssRGB(styles.getPropertyValue("--dot-2"))];
+            Field.composite =
+                document.documentElement.getAttribute("data-theme") === "light" ? "source-over" : "lighter";
+        },
+
+        resize: function () {
+            Field.dpr = Math.min(window.devicePixelRatio || 1, 2);
+            Field.w = window.innerWidth;
+            Field.h = window.innerHeight;
+            Field.canvas.width = Math.round(Field.w * Field.dpr);
+            Field.canvas.height = Math.round(Field.h * Field.dpr);
+            if (Field.streamsCanvas) {
+                Field.streamsCanvas.width = Math.round(Field.w * Field.dpr);
+                Field.streamsCanvas.height = Math.round(Field.h * Field.dpr);
+            }
+            Field.build();
+        },
+
+        /* Lay out a double helix: two strands wound 180° apart, with dots for
+           the base pairs bridging them. Coordinates live in a unit ball so
+           draw() can spin the whole thing and project it. */
+        build: function () {
+            var TAU = Math.PI * 2;
+            var TURNS = 3.2;
+            var RADIUS = 0.22;
+            var HEIGHT = 1.7;
+            var mobile = Field.w < 720;
+            var strandCount = mobile ? 42 : 64;
+            var rungCount = mobile ? 10 : 16;
+            var rungDots = 4;
+            var points = [];
+            var i;
+            var u;
+            var y;
+            var angle;
+
+            for (i = 0; i < strandCount; i++) {
+                u = i / (strandCount - 1);
+                y = (u - 0.5) * HEIGHT;
+                angle = u * TURNS * TAU;
+                var strandX = Math.cos(angle) * RADIUS;
+                var strandZ = Math.sin(angle) * RADIUS;
+                var size = 0.85 + Math.random() * 0.25;
+                points.push({ x: strandX, y: y, z: strandZ, tint: 0, size: size, gain: 1 });
+                points.push({ x: -strandX, y: y, z: -strandZ, tint: 1, size: size, gain: 1 });
+            }
+
+            for (i = 0; i < rungCount; i++) {
+                u = i / (rungCount - 1);
+                y = (u - 0.5) * HEIGHT;
+                angle = u * TURNS * TAU;
+                var rungX = Math.cos(angle) * RADIUS;
+                var rungZ = Math.sin(angle) * RADIUS;
+                for (var j = 1; j <= rungDots; j++) {
+                    var f = j / (rungDots + 1);
+                    points.push({
+                        x: rungX * (1 - 2 * f),
+                        y: y,
+                        z: rungZ * (1 - 2 * f),
+                        tint: j % 2,
+                        size: 0.65,
+                        gain: 0.5
+                    });
+                }
+            }
+
+            Field.points = points;
+
+            // Binary-rain columns: vertical lanes of 0/1 glyphs behind the helix.
+            if (Field.streams) {
+                var fs = Field.binFont;
+                var cols = Math.max(6, Math.floor(Field.w / (fs * 1.4)));
+                Field.binCols = [];
+                for (i = 0; i < cols; i++) {
+                    Field.binCols.push({
+                        x: i * fs * 1.4 + fs * 0.2,
+                        y: Math.random() * Field.h,
+                        speed: 24 + Math.random() * 70,
+                        tail: 8 + Math.floor(Math.random() * 22),
+                        step: Math.random() * 100,
+                        tint: i % 2,
+                        alpha: 0.08 + Math.random() * 0.2
+                    });
+                }
+            }
+        },
+
+        onPointer: function (event) {
+            Field.mx = (event.clientX / Field.w) * 2 - 1;
+            Field.my = (event.clientY / Field.h) * 2 - 1;
+        },
+
+        // Every click/tap drops a sonar ping: a ring of dots that blooms out.
+        onPing: function (event) {
+            if (reduceMotion) return;
+            Field.ripples.push({ x: event.clientX, y: event.clientY, born: performance.now() });
+            if (Field.ripples.length > 6) Field.ripples.shift();
+        },
+
+        onVisibility: function () {
+            if (document.hidden) {
+                window.cancelAnimationFrame(Field.raf);
+                Field.raf = 0;
+            } else if (!reduceMotion && !Field.raf) {
+                Field.raf = window.requestAnimationFrame(Field.loop);
+            }
+        },
+
+        loop: function (now) {
+            Field.draw(now);
+            Field.raf = window.requestAnimationFrame(Field.loop);
+        },
+
+        draw: function (now) {
+            var ctx = Field.ctx;
+            if (!ctx) return;
+
+            var w = Field.w;
+            var h = Field.h;
+            ctx.setTransform(Field.dpr, 0, 0, Field.dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            ctx.globalCompositeOperation = Field.composite;
+
+            // Binary rain: columns of 0/1 glyphs drifting down behind the helix.
+            var dt = Field.last ? Math.min((now - Field.last) / 1000, 0.05) : 0.016;
+            Field.last = now;
+            if (Field.streams) {
+                var sctx = Field.streams;
+                sctx.setTransform(Field.dpr, 0, 0, Field.dpr, 0, 0);
+                sctx.clearRect(0, 0, w, h);
+                sctx.globalCompositeOperation = Field.composite;
+                var fs = Field.binFont;
+                sctx.font = fs + "px ui-monospace, SFMono-Regular, Menlo, monospace";
+                sctx.textBaseline = "top";
+                for (var sc = 0; sc < Field.binCols.length; sc++) {
+                    var col = Field.binCols[sc];
+                    col.y += col.speed * dt;
+                    col.step += dt * 3.5;
+                    if (col.y - col.tail * fs > h) {
+                        col.y = -Math.random() * h * 0.4;
+                        col.speed = 24 + Math.random() * 70;
+                        col.tail = 8 + Math.floor(Math.random() * 22);
+                    }
+                    var base = Field.colors[col.tint % Field.colors.length] || Field.colors[0];
+                    for (var k = 0; k < col.tail; k++) {
+                        var cy = col.y - k * fs;
+                        if (cy < -fs || cy > h) continue;
+                        var cell = Math.floor(cy / fs);
+                        var bit = ((cell * 31 + sc * 17 + Math.floor(col.step)) & 1) === 0 ? "0" : "1";
+                        var decay = 1 - k / col.tail;
+                        var a = k === 0 ? Math.min(1, col.alpha * 1.7) : col.alpha * decay * decay;
+                        sctx.fillStyle = "rgba(" + base[0] + "," + base[1] + "," + base[2] + "," + a.toFixed(3) + ")";
+                        sctx.fillText(bit, col.x, cy);
+                    }
+                }
+            }
+
+            // A faint horizontal scanner drifts down the field: a soft band
+            // with a dotted leading edge. Ambient, dots only.
+            var scanY = ((now * 0.028) % (h + 240)) - 120;
+            var scanCol = Field.colors[1] || Field.colors[0];
+            var scanRGB = scanCol[0] + "," + scanCol[1] + "," + scanCol[2];
+            var band = ctx.createLinearGradient(0, scanY - 46, 0, scanY + 46);
+            band.addColorStop(0, "rgba(" + scanRGB + ",0)");
+            band.addColorStop(0.5, "rgba(" + scanRGB + ",0.045)");
+            band.addColorStop(1, "rgba(" + scanRGB + ",0)");
+            ctx.fillStyle = band;
+            ctx.fillRect(0, scanY - 46, w, 92);
+            ctx.beginPath();
+            for (var sx = 0; sx < w; sx += 12) {
+                ctx.rect(sx, scanY, 1.4, 1.4);
+            }
+            ctx.fillStyle = "rgba(" + scanRGB + ",0.09)";
+            ctx.fill();
+
+            // Ease the pointer so the parallax feels weighted, not jittery.
+            Field.cx += (Field.mx - Field.cx) * 0.05;
+            Field.cy += (Field.my - Field.cy) * 0.05;
+
+            var spread = Math.min(w, h) * 0.42;
+            var focal = spread * 2.2;
+            var originX = w * 0.5;
+            var originY = h * 0.5;
+            var rBase = spread * 0.004;
+
+            // Spin the helix around its own (vertical) axis; the pointer nudges
+            // the angle and tilt so it feels alive under the cursor.
+            var t = now * 0.001;
+            var ry = t * 0.42 + Field.cx * 0.7 + window.scrollY * 0.0006;
+            var rx = 0.16 + Field.cy * 0.3;
+            var cosY = Math.cos(ry);
+            var sinY = Math.sin(ry);
+            var cosX = Math.cos(rx);
+            var sinX = Math.sin(rx);
+            var pulse = 0.92 + Math.sin(t * 0.24) * 0.08;
+
+            var points = Field.points;
+            var proj = Field.proj || (Field.proj = []);
+
+            for (var i = 0; i < points.length; i++) {
+                var p = points[i];
+
+                var x1 = p.x * cosY - p.z * sinY;
+                var z1 = p.x * sinY + p.z * cosY;
+                var y1 = p.y * cosX - z1 * sinX;
+                var z2 = p.y * sinX + z1 * cosX;
+
+                var scale = focal / (focal + z2 * spread);
+                var depth = 1 - (z2 + 0.4) / 0.8; // 0 far … 1 near, over the helix range
+                if (depth < 0) depth = 0;
+                else if (depth > 1) depth = 1;
+
+                var slot = proj[i] || (proj[i] = {});
+                slot.sx = originX + x1 * spread * scale;
+                slot.sy = originY + y1 * spread * scale;
+                slot.depth = depth;
+                slot.tint = p.tint;
+                slot.size = p.size;
+                slot.gain = p.gain;
+            }
+
+            // Dots only — no connecting lines, just the points.
+            for (var n = 0; n < points.length; n++) {
+                var q = proj[n];
+                var radius = rBase * q.size * (0.4 + 1.0 * q.depth);
+                var alpha = (0.07 + 0.6 * q.depth) * q.gain * pulse;
+                var col = Field.colors[q.tint] || Field.colors[0];
+
+                ctx.beginPath();
+                ctx.arc(q.sx, q.sy, radius, 0, 6.2832);
+                ctx.fillStyle = "rgba(" + col[0] + "," + col[1] + "," + col[2] + "," + alpha.toFixed(3) + ")";
+                ctx.fill();
+            }
+
+            // Sonar pings: each click blooms a ring of dots outwards.
+            if (Field.ripples.length) {
+                var life = 850;
+                for (var ri = Field.ripples.length - 1; ri >= 0; ri--) {
+                    var rip = Field.ripples[ri];
+                    var age = now - rip.born;
+                    if (age < 0 || age > life) {
+                        Field.ripples.splice(ri, 1);
+                        continue;
+                    }
+                    var prog = age / life;
+                    var rad = 12 + prog * 150;
+                    var fade = (1 - prog) * (1 - prog);
+                    var pc = Field.colors[0] || [255, 200, 150];
+                    ctx.beginPath();
+                    for (var pi = 0; pi < 30; pi++) {
+                        var ang = (pi / 30) * 6.2832 + prog * 1.4;
+                        ctx.rect(rip.x + Math.cos(ang) * rad, rip.y + Math.sin(ang) * rad, 1.8, 1.8);
+                    }
+                    ctx.fillStyle = "rgba(" + pc[0] + "," + pc[1] + "," + pc[2] + "," + (0.55 * fade).toFixed(3) + ")";
+                    ctx.fill();
+                }
+            }
+        }
+    };
+
+    /* ======================================================================
+       12. Project accents
+       ====================================================================== */
+
+    // One warm hue per primary language. Kept in the warm range on purpose.
+    var LANG_COLORS = {
+        typescript: "#d99a2b",
+        javascript: "#c9a52e",
+        laravel: "#c4552f",
+        astro: "#d1703a",
+        php: "#b0703f",
+        html: "#a9743f"
+    };
+
+    function langColor(text) {
+        var t = String(text).toLowerCase();
+        for (var key in LANG_COLORS) {
+            if (t.indexOf(key) > -1) return LANG_COLORS[key];
+        }
+        return null;
+    }
+
+    var ProjectAccents = {
+        init: function () {
+            document.querySelectorAll(".project").forEach(function (project) {
+                var lang = project.querySelector(".project__lang");
+                if (!lang) return;
+                var color = langColor(lang.textContent);
+                if (color) project.style.setProperty("--project-color", color);
+            });
+        }
+    };
+
+    /* ======================================================================
+       13. Nav indicator
+       One underline that rests under the active page and slides to whichever
+       item is hovered or focused. Built here so no markup has to repeat it.
+       ====================================================================== */
+
+    var NavIndicator = {
+        init: function () {
+            var nav = $(".nav");
+            if (!nav) return;
+
+            var links = $$(".nav__link", nav);
+            if (links.length < 2) return;
+
+            var bar = document.createElement("span");
+            bar.className = "nav__indicator";
+            bar.setAttribute("aria-hidden", "true");
+            nav.appendChild(bar);
+
+            var active = $(".nav__link[aria-current='page']", nav) || links[0];
+
+            var place = function (link) {
+                bar.style.setProperty("--ind-x", link.offsetLeft + link.offsetWidth / 2 + "px");
+                bar.style.setProperty("--ind-w", link.offsetWidth + "px");
+            };
+            var rest = function () {
+                place(active);
+            };
+
+            links.forEach(function (link) {
+                link.addEventListener("pointerenter", function () {
+                    place(link);
+                });
+                link.addEventListener("focus", function () {
+                    place(link);
+                });
+            });
+
+            nav.addEventListener("pointerleave", rest);
+            nav.addEventListener("focusout", function (event) {
+                if (!nav.contains(event.relatedTarget)) rest();
+            });
+            window.addEventListener("resize", rest);
+            window.addEventListener("load", rest);
+
+            rest();
+        }
+    };
+
+    /* ======================================================================
+       14. Card spotlight
+       Tracks the pointer inside each project card and hands the position to
+       CSS as custom properties. Pointer devices only.
+       ====================================================================== */
+
+    var Spotlight = {
+        init: function () {
+            if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
+
+            $$(".project").forEach(function (card) {
+                card.addEventListener("pointermove", function (event) {
+                    var rect = card.getBoundingClientRect();
+                    card.style.setProperty("--spot-x", event.clientX - rect.left + "px");
+                    card.style.setProperty("--spot-y", event.clientY - rect.top + "px");
+                });
+            });
+        }
+    };
+
+    /* ======================================================================
+       15. Count up
+       Hero statistics tick from zero to their real value once they are on
+       screen. Text-only values (e.g. "Tersedia") are left untouched.
+       ====================================================================== */
+
+    var CountUp = {
+        init: function () {
+            var values = $$(".hero__fact-value").filter(function (el) {
+                return /^\d+\+?$/.test(el.textContent.trim());
+            });
+            if (!values.length) return;
+            if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+            var run = function (el) {
+                var raw = el.textContent.trim();
+                var suffix = raw.indexOf("+") > -1 ? "+" : "";
+                var target = parseInt(raw, 10);
+                var duration = 900;
+                var start = null;
+
+                var step = function (now) {
+                    if (start === null) start = now;
+                    var progress = Math.min((now - start) / duration, 1);
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.round(target * eased) + suffix;
+                    if (progress < 1) window.requestAnimationFrame(step);
+                    else el.textContent = target + suffix;
+                };
+
+                el.textContent = "0" + suffix;
+                window.requestAnimationFrame(step);
+            };
+
+            var observer = new IntersectionObserver(
+                function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        observer.unobserve(entry.target);
+                        run(entry.target);
+                    });
+                },
+                { threshold: 0.5 }
+            );
+
+            values.forEach(function (el) {
+                observer.observe(el);
+            });
+        }
+    };
+
+    /* ======================================================================
+       16. Scroll progress
+       A hairline across the top of the viewport that fills as you scroll.
+       ====================================================================== */
+
+    var ScrollProgress = {
+        init: function () {
+            if (!document.body) return;
+
+            var bar = document.createElement("div");
+            bar.className = "scroll-progress";
+            bar.setAttribute("aria-hidden", "true");
+            document.body.appendChild(bar);
+
+            var ticking = false;
+            var update = function () {
+                ticking = false;
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                var progress = max > 0 ? window.scrollY / max : 0;
+                if (progress < 0) progress = 0;
+                else if (progress > 1) progress = 1;
+                bar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+            };
+            var onScroll = function () {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(update);
+            };
+
+            update();
+            window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", update);
+        }
+    };
+
+    /* ======================================================================
+       17. Magnetic buttons
+       Buttons lean a few pixels towards the cursor, then settle back.
+       ====================================================================== */
+
+    var Magnetic = {
+        init: function () {
+            if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
+
+            $$(".btn, .icon-btn").forEach(function (el) {
+                el.addEventListener("pointermove", function (event) {
+                    var rect = el.getBoundingClientRect();
+                    el.style.setProperty("--mag-x", ((event.clientX - (rect.left + rect.width / 2)) * 0.28).toFixed(1) + "px");
+                    el.style.setProperty("--mag-y", ((event.clientY - (rect.top + rect.height / 2)) * 0.28).toFixed(1) + "px");
+                });
+                el.addEventListener("pointerleave", function () {
+                    el.style.setProperty("--mag-x", "0px");
+                    el.style.setProperty("--mag-y", "0px");
+                });
+            });
+        }
+    };
+
+    /* ======================================================================
+       18. Language pill
+       One pill slides between ID and EN instead of the highlight popping.
+       ====================================================================== */
+
+    var LangPill = {
+        init: function () {
+            var wrap = $(".lang-switch");
+            if (!wrap) return;
+
+            var buttons = $$(".lang-switch__btn", wrap);
+            if (buttons.length < 2) return;
+
+            var pill = document.createElement("span");
+            pill.className = "lang-switch__pill";
+            pill.setAttribute("aria-hidden", "true");
+            wrap.insertBefore(pill, wrap.firstChild);
+
+            var move = function () {
+                var active = $(".lang-switch__btn[aria-pressed='true']", wrap) || buttons[0];
+                pill.style.setProperty("--pill-x", active.offsetLeft + "px");
+                pill.style.setProperty("--pill-w", active.offsetWidth + "px");
+            };
+
+            // I18n flips aria-pressed on click, and its listener is registered
+            // first, so the pill can read the new state straight away.
+            buttons.forEach(function (button) {
+                button.addEventListener("click", move);
+            });
+            window.addEventListener("resize", move);
+            window.addEventListener("load", move);
+            move();
         }
     };
 
@@ -799,6 +1396,7 @@ Modules (each one bails out quietly if its markup is absent):
         I18n.init();
         Theme.init();
         Nav.init();
+        NavIndicator.init();
         Reveal.init();
         Typewriter.init();
         Skills.init();
@@ -806,7 +1404,13 @@ Modules (each one bails out quietly if its markup is absent):
         ContactForm.init();
         Misc.init();
         Parallax.init();
-        Liquid.init();
+        Field.init();
+        ProjectAccents.init();
+        Spotlight.init();
+        CountUp.init();
+        ScrollProgress.init();
+        Magnetic.init();
+        LangPill.init();
     }
 
     if (document.readyState === "loading") {

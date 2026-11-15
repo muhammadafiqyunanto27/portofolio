@@ -10,17 +10,21 @@
     <meta name="description" content="Hubungi Muhammad Afiq Yunanto untuk magang, freelance, atau kolaborasi web development. Tersedia via WhatsApp, email, dan LinkedIn.">
     <meta name="author" content="Muhammad Afiq Yunanto">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://afiq-portofolio.vercel.app/contact.html">
+    <link rel="canonical" href="https://afiqyunanto.web.id/contact.html">
 
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Muhammad Afiq Yunanto">
     <meta property="og:title" content="Kontak — Muhammad Afiq Yunanto">
     <meta property="og:description" content="Tersedia untuk magang, freelance, dan kolaborasi.">
-    <meta property="og:url" content="https://afiq-portofolio.vercel.app/contact.html">
+    <meta property="og:url" content="https://afiqyunanto.web.id/contact.html">
+    <meta property="og:image" content="https://afiqyunanto.web.id/assets/portrait.png">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kontak — Muhammad Afiq Yunanto">
+    <meta name="twitter:image" content="https://afiqyunanto.web.id/assets/portrait.png">
 
     <link rel="icon" href="./assets/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/portrait.png">
@@ -45,6 +49,17 @@
                 root.setAttribute("data-theme", "dark");
             }
         })();
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://afiqyunanto.web.id/" },
+            { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://afiqyunanto.web.id/contact.html" }
+        ]
+    }
     </script>
 </head>
 
@@ -71,7 +86,8 @@
                     <button class="lang-switch__btn" type="button" data-lang="id" aria-pressed="true">ID</button>
                     <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
                 </div>
-                <button class="icon-btn theme-toggle" type="button" aria-label="Ganti tema terang/gelap">
+                <button class="icon-btn theme-toggle" type="button" aria-label="Ganti tema terang/gelap"
+                    data-en-aria="Switch between light and dark theme">
                     <i class="bx bx-sun icon-sun" aria-hidden="true"></i>
                     <i class="bx bx-moon icon-moon" aria-hidden="true"></i>
                 </button>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://afiq-portofolio.vercel.app/sitemap.xml
+Sitemap: https://afiqyunanto.web.id/sitemap.xml

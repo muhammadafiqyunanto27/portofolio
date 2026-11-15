@@ -115,7 +115,10 @@
     --glow-1: rgba(255, 255, 255, 0.09);
     --glow-2: rgba(255, 255, 255, 0.035);
     --grid-line: rgba(255, 255, 255, 0.045);
-    --blob: #ffffff;
+    /* The 3D dot field: two warm tints that read as depth, not a rainbow. */
+    --dot: #ffb066;
+    --dot-2: #ff7a4d;
+    --spot-color: rgba(255, 176, 96, 0.1);
     --field-bg: rgba(255, 255, 255, 0.03);
 }
 
@@ -164,6 +167,8 @@
     --glow-1: rgba(140, 105, 55, 0.07);
     --glow-2: rgba(140, 105, 55, 0.035);
     --grid-line: rgba(58, 46, 30, 0.06);
-    --blob: #3a2e1e;
+    --dot: #a0642c;
+    --dot-2: #b25030;
+    --spot-color: rgba(180, 110, 48, 0.12);
     --field-bg: rgba(255, 253, 248, 0.9);
 }

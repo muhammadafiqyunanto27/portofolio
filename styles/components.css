@@ -78,6 +78,7 @@
 /* --- Nav --- */
 
 .nav {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.15rem;
@@ -102,6 +103,8 @@
     color: var(--text);
 }
 
+/* Desktop hands the active underline to .nav__indicator so it can slide
+   between items. The mobile drawer re-enables this left-edge marker. */
 .nav__link[aria-current="page"]::after {
     content: "";
     position: absolute;
@@ -112,6 +115,21 @@
     border-radius: var(--radius-pill);
     background: var(--accent);
     transform: translateX(-50%);
+    display: none;
+}
+
+/* The single underline that slides between nav items. */
+.nav__indicator {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: var(--ind-w, 14px);
+    height: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    transform: translateX(calc(var(--ind-x, 0px) - 50%));
+    transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
+    pointer-events: none;
 }
 
 /* --- Controls --- */
@@ -125,6 +143,7 @@
 /* --- Language switch --- */
 
 .lang-switch {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 2px;
@@ -137,6 +156,8 @@
 }
 
 .lang-switch__btn {
+    position: relative;
+    z-index: 1;
     padding: 0.32rem 0.55rem;
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
@@ -156,6 +177,25 @@
     color: var(--accent-contrast);
 }
 
+/* With JS a single pill slides underneath, so the button itself stays flat. */
+html:not(.no-js) .lang-switch__btn[aria-pressed="true"] {
+    background: transparent;
+}
+
+.lang-switch__pill {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    z-index: 0;
+    width: var(--pill-w, 0px);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    transform: translateX(var(--pill-x, 0px));
+    transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
+    pointer-events: none;
+}
+
 .icon-btn {
     display: inline-flex;
     align-items: center;
@@ -169,8 +209,9 @@
     -webkit-backdrop-filter: blur(12px);
     color: var(--text-muted);
     font-size: 1.15rem;
-    transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
-        border-color var(--dur-fast) var(--ease-out);
+    transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));
+    transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 
 .icon-btn:hover {
@@ -179,16 +220,38 @@
     border-color: var(--glass-border-hover);
 }
 
+/* Both icons sit stacked; switching the theme rotates one out and the other
+   in instead of the swap popping. */
+.theme-toggle {
+    position: relative;
+}
+
+.theme-toggle .icon-sun,
 .theme-toggle .icon-moon {
-    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+}
+
+.theme-toggle .icon-sun {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 1;
+}
+
+.theme-toggle .icon-moon {
+    transform: translate(-50%, -50%) rotate(-90deg) scale(0.4);
+    opacity: 0;
 }
 
 [data-theme="light"] .theme-toggle .icon-sun {
-    display: none;
+    transform: translate(-50%, -50%) rotate(90deg) scale(0.4);
+    opacity: 0;
 }
 
 [data-theme="light"] .theme-toggle .icon-moon {
-    display: inline-block;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 1;
 }
 
 .nav-toggle {
@@ -275,6 +338,11 @@
         bottom: auto;
         top: 50%;
         transform: translateY(-50%);
+        display: block;
+    }
+
+    .nav__indicator {
+        display: none;
     }
 }
 
@@ -294,6 +362,7 @@
     font-weight: 500;
     text-align: center;
     white-space: nowrap;
+    transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));
     transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-base) var(--ease-out),
         color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out),
         box-shadow var(--dur-base) var(--ease-out);
@@ -304,7 +373,7 @@
 }
 
 .btn:active {
-    transform: scale(0.96);
+    transform: translate(var(--mag-x, 0px), var(--mag-y, 0px)) scale(0.96);
 }
 
 .btn i {
@@ -406,7 +475,7 @@
 }
 
 .card--hover:hover {
-    background: var(--glass-hover);
+    background-color: var(--glass-hover);
     border-color: var(--glass-border-hover);
     box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-md);
 }
@@ -465,6 +534,18 @@
 .project {
     gap: var(--space-xs);
     height: 100%;
+    /* A warm highlight that follows the pointer across the card. Sits in the
+       background layer so the text stays crisp. Coordinates come from JS. */
+    --spot: transparent;
+    background-image: radial-gradient(
+        240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        var(--spot),
+        transparent 70%
+    );
+}
+
+.project:hover {
+    --spot: var(--spot-color);
 }
 
 .project__top {
@@ -481,7 +562,7 @@
     gap: 0.4rem;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    color: var(--text-faint);
+    color: var(--project-color, var(--text-faint));
 }
 
 .project__title {
@@ -966,4 +1047,40 @@ textarea.field__control {
 .back-to-top:hover {
     color: var(--accent);
     border-color: var(--accent-line);
+}
+
+.back-to-top__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+.back-to-top__ring circle {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll progress
+   A hairline of warm light tracking how far down the page you are.
+   -------------------------------------------------------------------------- */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: calc(var(--z-header) + 1);
+    background: linear-gradient(90deg, var(--dot), var(--dot-2));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
 }

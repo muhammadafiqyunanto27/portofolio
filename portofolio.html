@@ -7,20 +7,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Portofolio — Muhammad Afiq Yunanto</title>
-    <meta name="description" content="Kumpulan project Muhammad Afiq Yunanto: aplikasi full-stack, sistem Laravel, REST API, aplikasi web offline, dan pengujian perangkat lunak.">
+    <meta name="description" content="Kumpulan proyek Muhammad Afiq Yunanto: aplikasi full-stack, sistem Laravel, REST API, aplikasi web offline, dan pengujian perangkat lunak.">
     <meta name="author" content="Muhammad Afiq Yunanto">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://afiq-portofolio.vercel.app/portofolio.html">
+    <link rel="canonical" href="https://afiqyunanto.web.id/portofolio.html">
 
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Muhammad Afiq Yunanto">
     <meta property="og:title" content="Portofolio — Muhammad Afiq Yunanto">
-    <meta property="og:description" content="Project pilihan: aplikasi web, sistem manajemen, REST API, dan eksperimen teknis.">
-    <meta property="og:url" content="https://afiq-portofolio.vercel.app/portofolio.html">
+    <meta property="og:description" content="Proyek pilihan: aplikasi web, sistem manajemen, REST API, dan eksperimen teknis.">
+    <meta property="og:url" content="https://afiqyunanto.web.id/portofolio.html">
+    <meta property="og:image" content="https://afiqyunanto.web.id/assets/portrait.png">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portofolio — Muhammad Afiq Yunanto">
+    <meta name="twitter:image" content="https://afiqyunanto.web.id/assets/portrait.png">
 
     <link rel="icon" href="./assets/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/portrait.png">
@@ -45,6 +49,17 @@
                 root.setAttribute("data-theme", "dark");
             }
         })();
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://afiqyunanto.web.id/" },
+            { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://afiqyunanto.web.id/portofolio.html" }
+        ]
+    }
     </script>
 </head>
 
@@ -102,7 +117,7 @@
         <section class="section" style="padding-top:var(--space-lg)">
             <div class="container">
                 <div class="section__head reveal">
-                    <span class="eyebrow">Featured Project</span>
+                    <span class="eyebrow" data-en="Featured Project">Proyek Unggulan</span>
                     <h2 class="section__title">MafynGate</h2>
                     <p class="section__lead">
                         <span data-en="My personal platform: one place where I develop various digital tools and experiments inside a single ecosystem.">Platform personal saya: satu tempat untuk mengembangkan berbagai alat dan eksperimen digital dalam satu ekosistem.</span>
@@ -115,9 +130,9 @@
                             <span class="project__lang">TypeScript</span>
                             <span class="badge badge--accent" data-en="Personal Platform">Platform Pribadi</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://mafyngate.vercel.app" target="_blank" rel="noopener"><span data-en="MafynGate — Personal Web Platform">MafynGate — Platform Web Pribadi</span></a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A personal platform built with a modular approach, so new features can be developed gradually without having to create separate applications.">Platform pribadi dengan konsep modular, sehingga fitur baru bisa dikembangkan secara bertahap tanpa harus membuat aplikasi terpisah.</span>
                         </p>
@@ -175,11 +190,11 @@
         <section class="section">
             <div class="container">
                 <div class="section__head reveal">
-                    <span class="eyebrow" data-en="All Projects">Semua Project</span>
-                    <h2 class="section__title"><span data-en="Other projects I have worked on">Project lain yang saya kerjakan</span></h2>
+                    <span class="eyebrow" data-en="All Projects">Semua Proyek</span>
+                    <h2 class="section__title"><span data-en="Other projects I have worked on">Proyek lain yang saya kerjakan</span></h2>
                 </div>
 
-                <div class="filters" role="group" aria-label="Saring project berdasarkan kategori"
+                <div class="filters" role="group" aria-label="Saring proyek berdasarkan kategori"
                     data-en-aria="Filter projects by category">
                     <button class="filter" type="button" data-filter="all" aria-pressed="true">
                         <span data-en="All">Semua</span><span class="filter__count" data-filter-count>0</span>
@@ -201,7 +216,7 @@
                     </button>
                 </div>
 
-                <p class="visually-hidden" role="status" data-work-count data-en="Showing all projects">Menampilkan seluruh project</p>
+                <p class="visually-hidden" role="status" data-work-count data-en="Showing all projects">Menampilkan seluruh proyek</p>
 
                 <div class="grid work-grid" data-work-grid>
                     <article class="card card--hover project reveal" data-category="fullstack laravel">
@@ -209,12 +224,12 @@
                             <span class="project__lang">Laravel</span>
                             <span class="badge" data-en="Internship">Magang</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27/magang-manajemen-aset-dan-asrama"
                                 target="_blank" rel="noopener"><span data-en="Asset &amp; Dormitory Management System">Sistem Manajemen Aset &amp; Asrama</span></a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
-                            <span data-en="An asset and dormitory activity management application, built during my internship at Mahir System. It covers role-based access, CRUD, database management, scheduling, and an administrative dashboard.">Aplikasi manajemen aset dan aktivitas asrama, dikembangkan saat magang di Mahir System. Mencakup hak akses berdasarkan peran, CRUD, pengelolaan database, penjadwalan, dan dasbor administrative.</span>
+                            <span data-en="An asset and dormitory activity management application, built during my internship at Mahir System. It covers role-based access, CRUD, database management, scheduling, and an administrative dashboard.">Aplikasi manajemen aset dan aktivitas asrama, dikembangkan saat magang di Mahir System. Mencakup hak akses berdasarkan peran, CRUD, pengelolaan database, penjadwalan, dan dasbor administratif.</span>
                         </p>
                         <div class="project__tags">
                             <span class="tag">Laravel</span>
@@ -235,9 +250,9 @@
                             <span class="project__lang">Astro</span>
                             <span class="badge">Freelance</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://rqcahayakebaikan.web.id/" target="_blank" rel="noopener"><span data-en="Rumah Qur'an Cahaya Kebaikan">Rumah Qur'an Cahaya Kebaikan</span></a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A landing page for the digital presence of Rumah Qur'an Cahaya Kebaikan. The focus is delivering information clearly through a simple, responsive, easy-to-use design.">Landing page untuk keberadaan digital Rumah Qur'an Cahaya Kebaikan. Fokusnya menyampaikan informasi dengan desain sederhana, responsif, dan mudah dipakai.</span>
                         </p>
@@ -263,10 +278,10 @@
                             <span class="project__lang">TypeScript</span>
                             <span class="badge" data-en="Active Development">Pengembangan Aktif</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27/ai-assistant" target="_blank"
                                 rel="noopener">AI Assistant</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="An assistant application that uses AI to help answer questions and complete everyday tasks, built to explore how AI can be integrated into a real product.">Aplikasi asisten yang memanfaatkan AI untuk membantu menjawab pertanyaan dan menangani tugas sehari-hari, saya buat untuk mengeksplorasi cara mengintegrasikan AI ke dalam produk nyata.</span>
                         </p>
@@ -288,10 +303,10 @@
                             <span class="project__lang">JavaScript</span>
                             <span class="badge">Backend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27/crud-siswa-api-nodejs"
                                 target="_blank" rel="noopener"><span data-en="Student CRUD API — Node.js">CRUD Siswa API — Node.js</span></a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A student CRUD REST API built with Node.js and Express, including data validation and tidy error handling on every endpoint.">REST API CRUD siswa dengan Node.js dan Express, lengkap dengan validasi data dan penanganan error yang rapi di setiap endpoint.</span>
                         </p>
@@ -314,10 +329,10 @@
                             <span class="project__lang">JavaScript</span>
                             <span class="badge" data-en="Fullstack">Fullstack</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27/project-register" target="_blank"
                                 rel="noopener">Project Register</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A project registry application to store, search, and manage a list of projects with their status and details, a practical exercise in designing data relationships.">Aplikasi daftar proyek untuk menyimpan, mencari, dan mengelola daftar proyek beserta status dan detailnya, sekaligus latihan praktis dalam merancang hubungan antar-data.</span>
                         </p>
@@ -340,10 +355,10 @@
                             <span class="project__lang">JavaScript</span>
                             <span class="badge">Testing</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27" target="_blank"
                                 rel="noopener">E2E Testing</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="Automated testing practice covering unit tests and end-to-end flows, so that a feature can be checked automatically instead of only by hand.">Latihan pengujian otomatis yang mencakup unit test dan alur end-to-end, agar sebuah fitur bisa diperiksa otomatis dan tidak hanya secara manual.</span>
                         </p>
@@ -365,10 +380,10 @@
                             <span class="project__lang">TypeScript</span>
                             <span class="badge">Frontend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27/qr-generator" target="_blank"
                                 rel="noopener">QR Generator</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A QR code generator that runs entirely on the client side, so no data is ever sent to any server.">Generator kode QR yang berjalan sepenuhnya di sisi klien, jadi tidak ada data yang dikirim ke server mana pun.</span>
                         </p>
@@ -389,10 +404,10 @@
                             <span class="project__lang">JavaScript</span>
                             <span class="badge">Frontend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://kalkulator-pwa-eight.vercel.app" target="_blank"
                                 rel="noopener">Kalkulator PWA</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A calculator that can be installed on the phone home screen, with a service worker so it keeps working while the internet is off.">Kalkulator yang bisa dipasang di layar utama ponsel, dengan service worker agar tetap berfungsi saat internet terputus.</span>
                         </p>
@@ -417,12 +432,12 @@
                             <span class="project__lang">HTML</span>
                             <span class="badge">Frontend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://kalkulator-zakat-mal.vercel.app/" target="_blank"
                                 rel="noopener">Kalkulator Zakat Mal</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
-                            <span data-en="Calculating the obligatory zakat from the value of assets based on the category of goods and the period of ijab. The repository with the most stars in my account.">Menghitung hak zakat wajib dari nilai harta berdasarkan kategori barang dan tempo masa ijab. Repository dengan bintang terbanyak di akun saya.</span>
+                            <span data-en="Calculating the obligatory zakat on wealth based on the category of assets and the holding period (haul). The repository with the most stars in my account.">Menghitung zakat wajib dari nilai harta berdasarkan kategori barang dan masa kepemilikan (haul). Repository dengan bintang terbanyak di akun saya.</span>
                         </p>
                         <div class="project__tags">
                             <span class="tag">JavaScript</span>
@@ -446,9 +461,9 @@
                             <span class="project__lang">JavaScript</span>
                             <span class="badge">Frontend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://regenfit.vercel.app" target="_blank" rel="noopener">RegenFit</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A fitness application with a clean look and light interactions. The focus is the user experience on small screens and control accessibility.">Aplikasi kebugaran dengan tampilan bersih dan interaksi ringan. Fokusnya pengalaman pengguna di layar kecil dan aksesibilitas kontrol.</span>
                         </p>
@@ -472,9 +487,9 @@
                             <span class="project__lang">HTML</span>
                             <span class="badge">Frontend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://dompet-app-six.vercel.app" target="_blank" rel="noopener">Dompet App</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A simple digital wallet for recording daily transactions, with a compact and lightweight appearance.">Aplikasi dompet digital sederhana untuk mencatat transaksi harian, dengan tampilan ringkas dan ringan.</span>
                         </p>
@@ -500,10 +515,10 @@
                             <span class="project__lang">TypeScript</span>
                             <span class="badge">Backend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27/aplikasi-kasir-console"
                                 target="_blank" rel="noopener">Aplikasi Kasir Console</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A terminal-based cashier program for managing menus, carts, and totals. It emphasises clear business logic without depending on any interface.">Program kasir berbasis terminal untuk mengelola menu, keranjang, dan menghitung total. Menekankan logika bisnis yang jelas tanpa bergantung pada antarmuka.</span>
                         </p>
@@ -525,10 +540,10 @@
                             <span class="project__lang">Laravel</span>
                             <span class="badge">Backend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27/daftar-pegawai" target="_blank"
                                 rel="noopener">Daftar Pegawai</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="An employee management application built with Laravel using Blade templates, employee CRUD, and a search feature.">Aplikasi pengelolaan pegawai berbasis Laravel dengan template Blade, CRUD data karyawan, dan fitur pencarian.</span>
                         </p>
@@ -550,10 +565,10 @@
                             <span class="project__lang">Laravel</span>
                             <span class="badge">Backend</span>
                         </div>
-                        <h2 class="project__title">
+                        <h3 class="project__title">
                             <a href="https://github.com/muhammadafiqyunanto27/todolist-laravel" target="_blank"
                                 rel="noopener">Todo List — Laravel</a>
-                        </h2>
+                        </h3>
                         <p class="project__desc">
                             <span data-en="A CRUD exercise with Eloquent: creating, reading, updating, and deleting todos along with their relationships.">Latihan CRUD dengan Eloquent: membuat, membaca, mengubah, dan menghapus todo beserta relasinya.</span>
                         </p>
@@ -571,7 +586,7 @@
                     </article>
                 </div>
 
-                <p class="work-empty" data-work-empty data-en="No projects in this category yet.">Belum ada project pada kategori ini.</p>
+                <p class="work-empty" data-work-empty data-en="No projects in this category yet.">Belum ada proyek pada kategori ini.</p>
 
                 <p class="work-note reveal">
                     <span data-en="The full repository list, including daily exercises and coursework, is on my GitHub.">Repo lengkap, termasuk latihan harian dan tugas kuliah, ada di GitHub saya.</span>
@@ -587,7 +602,7 @@
         <section class="section" style="padding-top:0">
             <div class="container">
                 <div class="philosophy glass reveal">
-                    <span class="eyebrow">My Development Philosophy</span>
+                    <span class="eyebrow" data-en="My Development Philosophy">Filosofi Pengembangan Saya</span>
                     <p class="philosophy__quote">Build. Break. Understand. Improve.</p>
                     <p class="philosophy__text">
                         <span data-en="I do not always start out knowing every answer. That process is an important part of becoming a developer.">Saya tidak selalu mulai dengan mengetahui seluruh jawabannya. Proses itu sendiri adalah bagian penting dari menjadi seorang developer.</span>
@@ -602,7 +617,7 @@
                     <span class="eyebrow" data-en="Let's continue">Mari lanjutkan</span>
                     <h2 class="cta__title" style="margin-top:var(--space-sm)"><span data-en="Want to see me work?">Ingin melihat saya bekerja?</span></h2>
                     <p class="cta__text">
-                        <span data-en="I would rather discuss your needs than just send a list of projects. Tell me about the problem you are facing.">Saya lebih senang mendiskusikan kebutuhan Anda daripada sekadar mengirim daftar project. Ceritakan masalah yang sedang Anda hadapi.</span>
+                        <span data-en="I would rather discuss your needs than just send a list of projects. Tell me about the problem you are facing.">Saya lebih senang mendiskusikan kebutuhan Anda daripada sekadar mengirim daftar proyek. Ceritakan masalah yang sedang Anda hadapi.</span>
                     </p>
                     <div class="cta__actions">
                         <a class="btn btn--primary" href="./contact.html">
