@@ -2,40 +2,41 @@
    tokens.css — Design tokens
    Single source of truth. Light/dark is switched via `data-theme` on <html>.
 
-   Direction: black, quiet, one accent, glass. Everything else gets out of
-   the way so the content is the only thing competing for attention.
+   Direction: monochrome Apple-inspired editorial restraint. High contrast,
+   clear typographic hierarchy, solid elevated surfaces, subtle frosted chrome
+   only where content scrolls underneath.
    ========================================================================== */
 
 :root {
     /* ---------- Brand ---------- */
-    --brand-ink: #1d1d1d;
+    --brand-ink: #161616;
     --brand-paper: #f5f5f5;
 
     /* ---------- Typography ----------
-       Apple's system stack: real SF Pro on Apple hardware, the cleanest native
-       UI font everywhere else. No webfont, so text is always crisp. */
+       Native system stack: SF Pro on Apple hardware, Segoe UI / clean sans
+       elsewhere. Zero webfont delay, crisp rendering. */
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
         "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas,
         monospace;
 
     --fs-xs: 0.75rem;
-    --fs-sm: 0.8125rem;
+    --fs-sm: 0.875rem;
     --fs-base: 1rem;
     --fs-md: clamp(1rem, 0.3vw + 0.95rem, 1.0625rem);
     --fs-lg: clamp(1.125rem, 0.5vw + 1rem, 1.25rem);
-    --fs-h4: clamp(1.15rem, 0.7vw + 1.05rem, 1.375rem);
-    --fs-h3: clamp(1.5rem, 1.6vw + 1.15rem, 1.9rem);
-    --fs-h2: clamp(1.85rem, 2.8vw + 1.2rem, 2.75rem);
-    --fs-h1: clamp(2.4rem, 5.5vw + 1.2rem, 4.5rem);
+    --fs-h4: clamp(1.125rem, 0.6vw + 1.02rem, 1.35rem);
+    --fs-h3: clamp(1.375rem, 1.4vw + 1.05rem, 1.75rem);
+    --fs-h2: clamp(1.75rem, 2.6vw + 1.15rem, 2.5rem);
+    --fs-h1: clamp(2.25rem, 5vw + 1.1rem, 4.15rem);
 
-    --lh-tight: 1.05;
-    --lh-snug: 1.18;
-    --lh-normal: 1.55;
+    --lh-tight: 1.08;
+    --lh-snug: 1.22;
+    --lh-normal: 1.62;
 
-    --tracking-tight: -0.035em;
-    --tracking-normal: -0.015em;
-    --tracking-wide: 0.14em;
+    --tracking-tight: -0.03em;
+    --tracking-normal: -0.01em;
+    --tracking-wide: 0.12em;
 
     /* ---------- Spacing ---------- */
     --space-2xs: 0.5rem;
@@ -43,28 +44,28 @@
     --space-sm: 1rem;
     --space-md: 1.5rem;
     --space-lg: 2.25rem;
-    --space-xl: 3.5rem;
-    --space-2xl: 5rem;
-    --space-section: clamp(4.5rem, 10vw, 8.5rem);
+    --space-xl: 3.25rem;
+    --space-2xl: 4.5rem;
+    --space-section: clamp(4rem, 8.5vw, 7.5rem);
 
     /* ---------- Radii ---------- */
     --radius-sm: 8px;
     --radius-md: 12px;
-    --radius-lg: 18px;
-    --radius-xl: 24px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
     --radius-pill: 999px;
 
     /* ---------- Layout ---------- */
     --container: 1120px;
     --container-narrow: 780px;
-    --gutter: clamp(1.25rem, 5vw, 2.5rem);
-    --header-h: 64px;
+    --gutter: clamp(1.25rem, 4.5vw, 2.5rem);
+    --header-h: 68px;
 
     /* ---------- Motion ---------- */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --dur-fast: 150ms;
-    --dur-base: 280ms;
-    --dur-slow: 650ms;
+    --dur-base: 260ms;
+    --dur-slow: 480ms;
 
     --z-sticky: 100;
     --z-header: 200;
@@ -72,103 +73,108 @@
 }
 
 /* ==========================================================================
-   Dark — Apple-inspired and fully monochrome. Pure black canvas, #1d1d1d panels,
-   one white accent. No hue anywhere.
+   Dark — Pure black canvas, elevated charcoal surfaces, crisp white ink.
+   All text tokens verified >= 4.5:1 against --bg and --surface (WCAG 2.2 AA).
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --bg: #000000;
-    --bg-elev: #1d1d1d;
+    --bg: #080808;
+    --bg-elev: #131313;
     --bg-deep: #000000;
 
-    /* Frosted surfaces — barely-there films, not grey panels. */
-    --glass: rgba(255, 255, 255, 0.04);
+    --surface: #111111;
+    --surface-hover: #181818;
+    --surface-subtle: #0d0d0d;
+
+    /* Frosted surface reserved for sticky chrome & callouts */
+    --glass: rgba(16, 16, 16, 0.82);
     --glass-hover: rgba(255, 255, 255, 0.08);
-    --glass-strong: rgba(255, 255, 255, 0.08);
-    --glass-border: rgba(255, 255, 255, 0.12);
-    --glass-border-hover: rgba(255, 255, 255, 0.24);
-    --glass-blur: 20px;
-    --glass-edge: rgba(255, 255, 255, 0.08);
+    --glass-strong: rgba(20, 20, 20, 0.94);
+    --glass-border: rgba(255, 255, 255, 0.13);
+    --glass-border-hover: rgba(255, 255, 255, 0.28);
+    --glass-blur: 16px;
+    --glass-edge: rgba(255, 255, 255, 0.07);
 
     --text: #f5f5f5;
-    --text-muted: #a1a1a1;
-    --text-faint: #6e6e6e;
+    --text-muted: #b3b3b3;      /* ~9.8:1 on #080808 */
+    --text-faint: #8c8c8c;      /* ~6.1:1 on #080808, ~5.6:1 on #111111 */
 
     --accent: #f5f5f5;
     --accent-hover: #ffffff;
-    --accent-contrast: #000000;
-    --accent-soft: rgba(255, 255, 255, 0.12);
-    --accent-line: rgba(255, 255, 255, 0.32);
+    --accent-contrast: #080808;
+    --accent-soft: rgba(255, 255, 255, 0.1);
+    --accent-line: rgba(255, 255, 255, 0.34);
 
-    --success: #d4d4d4;
-    --danger: #ffffff;
+    /* Semantic feedback states (distinct from monochrome ink) */
+    --success: #5cd68d;
+    --success-bg: rgba(92, 214, 141, 0.1);
+    --success-border: rgba(92, 214, 141, 0.38);
+    --danger: #ff7b72;
+    --danger-bg: rgba(255, 123, 114, 0.1);
+    --danger-border: rgba(255, 123, 114, 0.45);
 
-    --shadow-sm: 0 4px 16px -8px rgba(0, 0, 0, 0.8);
-    --shadow-md: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
-    --shadow-lg: 0 32px 64px -28px rgba(0, 0, 0, 0.95);
-    --shadow-lift: 0 24px 48px -24px rgba(0, 0, 0, 0.9);
+    --shadow-sm: 0 4px 14px -6px rgba(0, 0, 0, 0.75);
+    --shadow-md: 0 16px 36px -18px rgba(0, 0, 0, 0.85);
+    --shadow-lg: 0 28px 56px -24px rgba(0, 0, 0, 0.92);
 
-    /* Ambient light. Monochrome only: a soft white source, no hue. */
-    --glow-1: rgba(255, 255, 255, 0.09);
-    --glow-2: rgba(255, 255, 255, 0.035);
-    --grid-line: rgba(255, 255, 255, 0.045);
-    /* The 3D dot field: two warm tints that read as depth, not a rainbow. */
+    --grid-line: rgba(255, 255, 255, 0.04);
     --dot: #ffb066;
     --dot-2: #ff7a4d;
-    --spot-color: rgba(255, 176, 96, 0.1);
-    --field-bg: rgba(255, 255, 255, 0.03);
+    --spot-color: rgba(255, 255, 255, 0.05);
+    --field-bg: #0c0c0c;
 }
 
 /* ==========================================================================
-   Light — warm cream/beige. A softer, less glaring canvas with real tonal
-   layering (cream bg → sand deep → warm-white cards), warm borders and
-   shadows. Still no blue/purple/cyan; a warm rust/olive carry the states.
+   Light — Warm paper canvas with tonal layering and crisp charcoal ink.
+   All text tokens verified >= 4.5:1 against --bg and --surface (WCAG 2.2 AA).
    ========================================================================== */
 
 [data-theme="light"] {
     color-scheme: light;
 
-    /* Three warm tiers so surfaces read as separate planes, not one white. */
-    --bg: #f2eee5;
-    --bg-elev: #fffdf8;
-    --bg-deep: #e7dfd1;
+    --bg: #f4f1ea;
+    --bg-elev: #fffdf9;
+    --bg-deep: #e8e1d4;
 
-    --glass: rgba(255, 253, 248, 0.7);
-    --glass-hover: rgba(255, 253, 248, 0.9);
-    --glass-strong: rgba(255, 253, 248, 0.94);
-    --glass-border: rgba(58, 46, 30, 0.13);
-    --glass-border-hover: rgba(58, 46, 30, 0.24);
-    --glass-blur: 18px;
-    --glass-edge: rgba(255, 253, 248, 0.9);
+    --surface: #fffdf9;
+    --surface-hover: #faf6ee;
+    --surface-subtle: #ede7dc;
 
-    --text: #2a251d;
-    --text-muted: #6b6253;
-    --text-faint: #756b58;
+    --glass: rgba(244, 241, 234, 0.86);
+    --glass-hover: rgba(42, 37, 29, 0.06);
+    --glass-strong: rgba(255, 253, 249, 0.96);
+    --glass-border: rgba(42, 37, 29, 0.14);
+    --glass-border-hover: rgba(42, 37, 29, 0.28);
+    --glass-blur: 14px;
+    --glass-edge: rgba(255, 255, 255, 0.85);
 
-    --accent: #2a251d;
+    --text: #1c1915;
+    --text-muted: #524a3f;      /* ~7.6:1 on #f4f1ea */
+    --text-faint: #635a4c;      /* ~5.7:1 on #f4f1ea, ~5.0:1 on #e8e1d4 */
+
+    --accent: #1c1915;
     --accent-hover: #000000;
-    --accent-contrast: #fffdf8;
-    --accent-soft: rgba(58, 46, 30, 0.08);
-    --accent-line: rgba(58, 46, 30, 0.3);
+    --accent-contrast: #fffdf9;
+    --accent-soft: rgba(28, 25, 21, 0.07);
+    --accent-line: rgba(28, 25, 21, 0.3);
 
-    --success: #5c6a45;
-    --danger: #96432f;
+    --success: #24663c;
+    --success-bg: rgba(36, 102, 60, 0.08);
+    --success-border: rgba(36, 102, 60, 0.34);
+    --danger: #b42318;
+    --danger-bg: rgba(180, 35, 24, 0.08);
+    --danger-border: rgba(180, 35, 24, 0.38);
 
-    /* Warm-tinted shadows: brown, never neutral grey. */
-    --shadow-sm: 0 2px 10px -6px rgba(74, 58, 36, 0.2);
-    --shadow-md: 0 16px 34px -20px rgba(74, 58, 36, 0.26);
-    --shadow-lg: 0 30px 60px -30px rgba(74, 58, 36, 0.3);
-    --shadow-lift: 0 20px 44px -24px rgba(74, 58, 36, 0.28);
+    --shadow-sm: 0 2px 10px -6px rgba(42, 34, 22, 0.14);
+    --shadow-md: 0 14px 30px -18px rgba(42, 34, 22, 0.2);
+    --shadow-lg: 0 26px 52px -26px rgba(42, 34, 22, 0.24);
 
-    /* Warm ambient light from the top edge. */
-    --glow-1: rgba(140, 105, 55, 0.07);
-    --glow-2: rgba(140, 105, 55, 0.035);
-    --grid-line: rgba(58, 46, 30, 0.06);
+    --grid-line: rgba(42, 37, 29, 0.055);
     --dot: #a0642c;
     --dot-2: #b25030;
-    --spot-color: rgba(180, 110, 48, 0.12);
-    --field-bg: rgba(255, 253, 248, 0.9);
+    --spot-color: rgba(42, 37, 29, 0.04);
+    --field-bg: #fffdf9;
 }

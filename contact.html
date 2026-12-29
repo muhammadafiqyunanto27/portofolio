@@ -10,26 +10,27 @@
     <meta name="description" content="Hubungi Muhammad Afiq Yunanto untuk magang, freelance, atau kolaborasi web development. Tersedia via WhatsApp, email, dan LinkedIn.">
     <meta name="author" content="Muhammad Afiq Yunanto">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://afiqyunanto.web.id/contact.html">
+    <link rel="canonical" href="https://www.afiqyunanto.web.id/contact.html">
 
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="Muhammad Afiq Yunanto">
     <meta property="og:title" content="Kontak — Muhammad Afiq Yunanto">
-    <meta property="og:description" content="Tersedia untuk magang, freelance, dan kolaborasi.">
-    <meta property="og:url" content="https://afiqyunanto.web.id/contact.html">
-    <meta property="og:image" content="https://afiqyunanto.web.id/assets/portrait.png">
+    <meta property="og:description" content="Tersedia untuk magang, freelance, dan kolaborasi pengembangan perangkat lunak.">
+    <meta property="og:url" content="https://www.afiqyunanto.web.id/contact.html">
+    <meta property="og:image" content="https://www.afiqyunanto.web.id/assets/portrait.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Kontak — Muhammad Afiq Yunanto">
-    <meta name="twitter:image" content="https://afiqyunanto.web.id/assets/portrait.png">
+    <meta name="twitter:image" content="https://www.afiqyunanto.web.id/assets/portrait.png">
 
     <link rel="icon" href="./assets/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/portrait.png">
     <link rel="manifest" href="./site.webmanifest">
 
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
 
     <link rel="stylesheet" href="./styles/tokens.css">
@@ -56,8 +57,8 @@
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://afiqyunanto.web.id/" },
-            { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://afiqyunanto.web.id/contact.html" }
+            { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://www.afiqyunanto.web.id/" },
+            { "@type": "ListItem", "position": 2, "name": "Kontak", "item": "https://www.afiqyunanto.web.id/contact.html" }
         ]
     }
     </script>
@@ -68,17 +69,17 @@
 
     <header class="header">
         <div class="container header__inner">
-            <a class="brand" href="./index.html" aria-label="Muhammad Afiq Yunanto — beranda">
-                <img class="brand__logo" src="./assets/logo-dark.png"
-                    data-logo-dark="./assets/logo-dark.png" data-logo-light="./assets/logo-light.png"
-                    alt="Logo Muhammad Afiq Yunanto" width="106" height="30">
+            <a class="brand" href="./index.html" aria-label="Muhammad Afiq Yunanto — beranda"
+                data-en-aria="Muhammad Afiq Yunanto — home">
+                <span class="brand__monogram" aria-hidden="true">MAY</span>
+                <span class="brand__wordmark">Afiq Yunanto</span>
             </a>
 
-            <nav class="nav" id="nav" aria-label="Navigasi utama">
-                <a class="nav__link" href="./index.html">Home</a>
-                <a class="nav__link" href="./about.html">About</a>
+            <nav class="nav" id="nav" aria-label="Navigasi utama" data-en-aria="Primary navigation">
+                <a class="nav__link" href="./index.html" data-en="Home">Beranda</a>
+                <a class="nav__link" href="./about.html" data-en="About">Tentang</a>
                 <a class="nav__link" href="./portofolio.html" data-en="Portfolio">Portofolio</a>
-                <a class="nav__link" href="./contact.html" aria-current="page">Contact</a>
+                <a class="nav__link" href="./contact.html" aria-current="page" data-en="Contact">Kontak</a>
             </nav>
 
             <div class="header__controls">
@@ -104,12 +105,12 @@
             <span class="eyebrow" data-en="Contact">Kontak</span>
             <h1 class="page-head__title"><span data-en="Let's get in touch">Mari terhubung</span></h1>
             <p class="page-head__lead">
-                <span data-en="An internship opening, a freelance project, or simply a conversation about web development. Pick whichever way is easiest for you.">Lowongan magang, proyek freelance, atau sekadar ingin berdiskusi soal web development. Pilih cara yang paling nyaman untuk Anda.</span>
+                <span data-en="An internship opening, a freelance project, or a conversation about web development and financial technology. Pick whichever channel is easiest for you.">Lowongan magang, proyek freelance, atau diskusi mengenai web development dan teknologi keuangan. Pilih kanal yang paling nyaman untuk Anda.</span>
             </p>
-            <nav class="breadcrumb" aria-label="Remah roti">
-                <a href="./index.html">Home</a>
+            <nav class="breadcrumb" aria-label="Navigasi halaman" data-en-aria="Breadcrumb">
+                <a href="./index.html" data-en="Home">Beranda</a>
                 <span class="breadcrumb__sep" aria-hidden="true">/</span>
-                <span>Contact</span>
+                <span data-en="Contact">Kontak</span>
             </nav>
         </section>
 
@@ -174,7 +175,7 @@
                         <i class="bx bx-briefcase" style="color:var(--accent);font-size:1.2rem" aria-hidden="true"></i>
                         <div>
                             <p class="note__title" data-en="Currently looking for">Sedang mencari</p>
-                            <p class="note__text" data-en="Full-stack or web developer internships, freelance work, financial technology, and open source collaboration.">Magang fullstack/web developer, freelance, financial technology, dan kolaborasi open source.</p>
+                            <p class="note__text" data-en="Full-stack or web developer internships, freelance work, financial technology, and open source collaboration.">Magang full-stack/web developer, freelance, financial technology, dan kolaborasi open source.</p>
                         </div>
                     </div>
                 </div>
@@ -183,15 +184,9 @@
                 <div class="contact-panel glass reveal">
                     <h2 class="contact-panel__title"><span data-en="Send a message">Kirim pesan</span></h2>
                     <p class="contact-panel__sub">
-                        <span data-en="Fill in the form and the message will be arranged neatly in my WhatsApp. No data is sent to any server.">Isi formnya dan pesan akan tersusun rapi di WhatsApp saya. Tidak ada data yang dikirim ke server mana pun.</span>
+                        <span data-en="Fill in the form and your message will be pre-filled neatly in WhatsApp. No data is stored on any server.">Isi formnya dan pesan Anda akan tersusun rapi di WhatsApp saya. Tidak ada data yang disimpan di server mana pun.</span>
                     </p>
 
-                    <!--
-                        No backend by design: this is a static site.
-                        js/main.js validates the fields, composes the message, then hands
-                        it to WhatsApp (data-channel="whatsapp").
-                        Set data-channel="mailto" to open the mail client instead.
-                    -->
                     <form class="form" data-contact-form data-channel="whatsapp"
                         data-phone="6282219785260" data-email="muhammadafiqyunanto@gmail.com" novalidate
                         style="margin-top:var(--space-md)">
@@ -257,38 +252,38 @@
         <section class="section" id="faq">
             <div class="container container--narrow">
                 <div class="section__head reveal">
-                    <span class="eyebrow" data-en="Frequently Asked Questions">Pertanyaan umum</span>
+                    <span class="eyebrow" data-en="Frequently Asked Questions">Pertanyaan Umum</span>
                     <h2 class="section__title"><span data-en="Perhaps it is already answered here">Mungkin sudah dijelaskan di sini</span></h2>
                 </div>
 
                 <div class="accordion reveal">
                     <details class="accordion__item">
                         <summary class="accordion__trigger">
-                            <span data-en="Can I do an internship or work with you as a freelancer?">Apakah saya bisa magang atau bekerja sama secara freelance?</span>
+                            <span data-en="Are you open to internships or freelance projects?">Apakah saya bisa magang atau bekerja sama secara freelance?</span>
                             <i class="bx bx-plus" aria-hidden="true"></i>
                         </summary>
                         <div class="accordion__panel">
-                            <span data-en="Yes. I am open to full-stack web developer internships as well as freelance projects. What helps the most: a short description of the job scope, the duration, and the technologies involved.">Bisa. Saya terbuka untuk magang sebagai web developer fullstack maupun proyek freelance. Yang paling membantu: deskripsi singkat tentang lingkup pekerjaan, durasi, dan teknologi yang akan dipakai.</span>
+                            <span data-en="Yes. I am open to full-stack web developer internships as well as freelance projects. What helps the most: a short description of the job scope, the duration, and the technologies involved.">Bisa. Saya terbuka untuk magang sebagai web developer full-stack maupun proyek freelance. Yang paling membantu: deskripsi singkat tentang lingkup pekerjaan, durasi, dan teknologi yang akan dipakai.</span>
                         </div>
                     </details>
 
                     <details class="accordion__item">
                         <summary class="accordion__trigger">
-                            <span data-en="Which technologies do I know best?">Teknologi apa yang paling saya kuasai?</span>
+                            <span data-en="Which technologies do you work with most?">Teknologi apa yang paling saya kuasai?</span>
                             <i class="bx bx-plus" aria-hidden="true"></i>
                         </summary>
                         <div class="accordion__panel">
-                            <span data-en="For the frontend: JavaScript, TypeScript, React, Next.js, and Tailwind CSS. For the backend: Node.js with Express, plus PHP with Laravel. For databases: PostgreSQL, MySQL, and Prisma ORM.">Untuk frontend: JavaScript, TypeScript, React, Next.js, dan Tailwind CSS. Untuk backend: Node.js dengan Express, serta PHP dengan Laravel. Untuk database: PostgreSQL, MySQL, dan Prisma ORM.</span>
+                            <span data-en="For the frontend: JavaScript, TypeScript, React, Next.js, Astro, and Tailwind CSS. For the backend: Node.js with Express, plus PHP with Laravel. For databases: PostgreSQL, MySQL, and Prisma ORM.">Untuk frontend: JavaScript, TypeScript, React, Next.js, Astro, dan Tailwind CSS. Untuk backend: Node.js dengan Express, serta PHP dengan Laravel. Untuk database: PostgreSQL, MySQL, dan Prisma ORM.</span>
                         </div>
                     </details>
 
                     <details class="accordion__item">
                         <summary class="accordion__trigger">
-                            <span data-en="I study Financial Analysis, can I still work in web development?">Saya kuliah di bidang Analisis Keuangan, apakah tetap bisa bekerja di web development?</span>
+                            <span data-en="You study Financial Analysis — do you still work in software development?">Kuliah di bidang Analisis Keuangan, apakah tetap fokus di web development?</span>
                             <i class="bx bx-plus" aria-hidden="true"></i>
                         </summary>
                         <div class="accordion__panel">
-                            <span data-en="Yes. My background starts from a Software Engineering education, so I am used to building systems from scratch. My current studies actually add the business side, which lets me read requirements from two perspectives at once.">Bisa. Latar belakang saya berawal dari pendidikan Rekayasa Perangkat Lunak, jadi saya sudah terbiasa membangun sistem dari nol. Studinya sekarang justru menambah sisi bisnis, sehingga saya bisa membaca kebutuhan dari dua perspektif sekaligus.</span>
+                            <span data-en="Yes. My foundation comes from Software Engineering, so building systems from scratch is my core strength. My D4 Financial Analysis studies at POLINES add business and financial literacy on top of that engineering foundation.">Ya. Latar belakang saya berawal dari Rekayasa Perangkat Lunak, sehingga membangun sistem dari nol adalah fondasi utama saya. Studi D4 Analisis Keuangan di Polines justru menambah pemahaman bisnis dan keuangan di atas fondasi teknis tersebut.</span>
                         </div>
                     </details>
 
@@ -298,7 +293,7 @@
                             <i class="bx bx-plus" aria-hidden="true"></i>
                         </summary>
                         <div class="accordion__panel">
-                            <span data-en="It depends on the complexity. A simple CRUD usually takes 1–2 weeks; a full-stack application with authentication and reports takes longer. I always give an estimate after the requirements have been discussed.">Tergantung kompleksitasnya. CRUD sederhana biasanya selesai 1–2 minggu; aplikasi fullstack dengan autentikasi dan laporan lebih lama. Estimasi selalu saya berikan setelah requirement dibahas.</span>
+                            <span data-en="It depends on complexity. A simple CRUD app usually takes 1–2 weeks; a full-stack application with authentication and reporting takes longer. I always provide a clear estimate after discussing the requirements.">Tergantung kompleksitasnya. Aplikasi CRUD sederhana biasanya selesai 1–2 minggu; aplikasi full-stack dengan autentikasi dan laporan membutuhkan waktu lebih lama. Estimasi selalu saya berikan setelah kebutuhan dibahas.</span>
                         </div>
                     </details>
 
@@ -308,7 +303,7 @@
                             <i class="bx bx-plus" aria-hidden="true"></i>
                         </summary>
                         <div class="accordion__panel">
-                            <span data-en="Of course. If you want to build your own version, I would be glad to help.">Silakan. Kalau Anda ingin membuat versi sendiri, saya senang membantu.</span>
+                            <span data-en="Of course. The repository is MIT-licensed and open to learn from.">Silakan. Repository ini berlisensi MIT dan terbuka untuk dipelajari.</span>
                         </div>
                     </details>
                 </div>
@@ -326,7 +321,7 @@
                             <i class="bx bxl-whatsapp" aria-hidden="true"></i> <span data-en="Open WhatsApp">Buka WhatsApp</span>
                         </a>
                         <a class="btn btn--ghost" href="./portofolio.html">
-                            <span data-en="See Portfolio">Lihat Portofolio</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                            <span data-en="View Projects">Lihat Proyek</span> <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
@@ -338,13 +333,13 @@
         <div class="container">
             <div class="footer__grid">
                 <div>
-                    <a class="brand" href="./index.html">
-                        <img class="brand__logo" src="./assets/logo-dark.png" data-logo-dark="./assets/logo-dark.png"
-                            data-logo-light="./assets/logo-light.png" alt="Logo Muhammad Afiq Yunanto" width="106"
-                            height="30">
+                    <a class="brand" href="./index.html" aria-label="Muhammad Afiq Yunanto — beranda"
+                        data-en-aria="Muhammad Afiq Yunanto — home">
+                        <span class="brand__monogram" aria-hidden="true">MAY</span>
+                        <span class="brand__wordmark">Afiq Yunanto</span>
                     </a>
                     <p class="footer__text">
-                        <span data-en="A Full-Stack and Software Developer with a software engineering background, currently studying Financial Analysis at Politeknik Negeri Semarang.">Full-Stack Developer dan Software Developer berlatar belakang Rekayasa Perangkat Lunak, sedang studi Analisis Keuangan di Politeknik Negeri Semarang.</span>
+                        <span data-en="Software Developer with a Software Engineering background, currently studying D4 Financial Analysis at Politeknik Negeri Semarang (POLINES).">Software Developer dengan latar belakang Rekayasa Perangkat Lunak, sedang menempuh studi D4 Analisis Keuangan di Politeknik Negeri Semarang (Polines).</span>
                     </p>
                     <div class="socials socials--footer" style="margin-top:var(--space-md)">
                         <a class="socials__link" href="https://github.com/muhammadafiqyunanto27" target="_blank"
@@ -365,10 +360,10 @@
                 <div>
                     <h2 class="footer__title"><span data-en="Pages">Halaman</span></h2>
                     <ul class="footer__list">
-                        <li><a href="./index.html">Home</a></li>
-                        <li><a href="./about.html">About</a></li>
+                        <li><a href="./index.html" data-en="Home">Beranda</a></li>
+                        <li><a href="./about.html" data-en="About">Tentang</a></li>
                         <li><a href="./portofolio.html" data-en="Portfolio">Portofolio</a></li>
-                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./contact.html" data-en="Contact">Kontak</a></li>
                     </ul>
                 </div>
 
@@ -384,7 +379,7 @@
 
             <div class="footer__bottom">
                 <p>&copy; <span data-year>2026</span> Muhammad Afiq Yunanto</p>
-                <p data-en="HTML · CSS · JavaScript, no framework">HTML · CSS · JavaScript, tanpa framework</p>
+                <p data-en="HTML · CSS · JavaScript, zero dependencies">HTML · CSS · JavaScript, tanpa dependensi</p>
             </div>
         </div>
     </footer>

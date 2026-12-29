@@ -32,11 +32,10 @@ body {
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
-    transition: background-color var(--dur-base) var(--ease-out);
+    transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
 
-/* A faint line grid that drifts slower than the page (parallax). It is
-   structure, not light: no glow, no halo. `--scroll-shift` is set by JS. */
+/* Faint structural line grid that drifts subtly with scroll. */
 body::before {
     content: "";
     position: fixed;
@@ -51,9 +50,7 @@ body::before {
     mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
 }
 
-/* A three-dimensional field of dots that turns slowly behind everything.
-   Painted on a fixed canvas by JS: warm, faint, and depth-sorted so near
-   dots read larger and brighter. Ambience, not decoration. */
+/* Single lightweight ambient dot-helix canvas behind everything. */
 .particles {
     position: fixed;
     inset: 0;
@@ -63,13 +60,6 @@ body::before {
     pointer-events: none;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
     mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
-}
-
-/* The faint binary-rain layer sits behind the helix. */
-.particles.streams {
-    z-index: -3;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
-    mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
 }
 
 img,
@@ -131,7 +121,7 @@ code {
     font-size: 0.85em;
     padding: 0.1em 0.35em;
     border-radius: 5px;
-    background: var(--glass-strong);
+    background: var(--surface-subtle);
 }
 
 :focus-visible {
@@ -190,7 +180,7 @@ main {
 }
 
 .section--tight {
-    padding-block: clamp(3rem, 7vw, 5rem);
+    padding-block: clamp(2.75rem, 6vw, 4.5rem);
 }
 
 .grid {
@@ -213,14 +203,14 @@ main {
     display: inline-block;
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--text-faint);
 }
 
 .section__head {
-    max-width: 58ch;
+    max-width: 60ch;
     margin-bottom: var(--space-xl);
 }
 
@@ -231,13 +221,13 @@ main {
 
 .section__title {
     font-size: var(--fs-h2);
-    margin-top: var(--space-sm);
+    margin-top: var(--space-xs);
     text-wrap: balance;
 }
 
 .section__lead {
     margin-top: var(--space-sm);
-    max-width: 56ch;
+    max-width: 58ch;
     color: var(--text-muted);
     font-size: var(--fs-md);
 }
@@ -286,12 +276,12 @@ main {
 }
 
 /* ==========================================================================
-   Scroll reveal
+   Scroll reveal — gentle, never blocks reading
    ========================================================================== */
 
 html:not(.no-js) .reveal {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
     transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
 }
@@ -308,41 +298,22 @@ html:not(.no-js) .reveal.is-visible {
 @keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(12px);
     }
     to {
         opacity: 1;
         transform: none;
-    }
-}
-
-@keyframes fade {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
     }
 }
 
 @keyframes appear {
     from {
         opacity: 0;
-        transform: scale(0.97);
+        transform: scale(0.985);
     }
     to {
         opacity: 1;
         transform: none;
-    }
-}
-
-@keyframes pulse {
-    0%,
-    100% {
-        box-shadow: 0 0 0 0 var(--accent-line);
-    }
-    50% {
-        box-shadow: 0 0 0 6px transparent;
     }
 }
 
@@ -354,15 +325,6 @@ html:not(.no-js) .reveal.is-visible {
     50.01%,
     100% {
         opacity: 0;
-    }
-}
-
-@keyframes fill {
-    from {
-        transform: scaleX(0);
-    }
-    to {
-        transform: scaleX(1);
     }
 }
 
@@ -393,7 +355,9 @@ html:not(.no-js) .reveal.is-visible {
     .header,
     .footer,
     .back-to-top,
-    .theme-toggle {
+    .theme-toggle,
+    .particles,
+    .scroll-progress {
         display: none !important;
     }
 
@@ -405,8 +369,6 @@ html:not(.no-js) .reveal.is-visible {
 
 /* --------------------------------------------------------------------------
    Cross-document view transitions
-   Chromium fades smoothly between pages; everywhere else falls back to a
-   normal navigation with no downside.
    -------------------------------------------------------------------------- */
 
 @view-transition {

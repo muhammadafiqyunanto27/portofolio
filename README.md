@@ -6,7 +6,7 @@ mahasiswa D4 Analisis Keuangan di Politeknik Negeri Semarang.
 
 Situs statis murni: **HTML + CSS + JavaScript**, tanpa framework, tanpa build step,
 tanpa dependensi. Bisa langsung di-hosting di GitHub Pages, Vercel, Netlify, atau
-di-Mo lewat file biasa.
+dibuka lewat file biasa.
 
 Halaman tersedia dalam dua bahasa (Indonesia dan Inggris) dan bisa berganti lewat
 tombol **ID / EN** di header.

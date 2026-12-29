@@ -33,16 +33,32 @@ const MIME = {
     ".md": "text/markdown; charset=utf-8"
 };
 
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 const server = createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host}`);
-    let pathname = decodeURIComponent(url.pathname);
+    let pathname;
+    try {
+        pathname = decodeURIComponent(url.pathname);
+    } catch {
+        res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
+        res.end("400 Bad Request");
+        return;
+    }
 
     if (pathname.endsWith("/")) pathname += "index.html";
 
     // Resolve inside ROOT only — blocks ../ traversal.
     const filePath = join(ROOT, normalize(pathname));
     if (!filePath.startsWith(ROOT + sep) && filePath !== ROOT) {
-        res.writeHead(403, { "content-type": "text/plain" });
+        res.writeHead(403, { "content-type": "text/plain; charset=utf-8" });
         res.end("403 Forbidden");
         return;
     }
@@ -65,7 +81,7 @@ const server = createServer(async (req, res) => {
         res.writeHead(404, { "content-type": "text/html; charset=utf-8" });
         res.end(`<!doctype html><meta charset="utf-8"><title>404</title>
             <body style="font:16px system-ui;padding:3rem">
-            <h1>404</h1><p><code>${pathname}</code> tidak ditemukan.</p>
+            <h1>404</h1><p><code>${escapeHtml(pathname)}</code> tidak ditemukan.</p>
             <p><a href="/">Kembali ke beranda</a></p>`);
     }
 });

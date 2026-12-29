@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://afiqyunanto.web.id/sitemap.xml
+Sitemap: https://www.afiqyunanto.web.id/sitemap.xml
